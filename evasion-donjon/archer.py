@@ -17,10 +17,6 @@ class Archer(Personnage):
         
 
     def attaquer(self) -> int:
-        # À COMPLÉTER
-        # - sans flèche : coup de dague, 2 dégâts
-        # - sinon : on consomme une flèche ; le tir touche (10 dégâts) si random.random() < dextérité,
-        #   sinon il est raté (0 dégât)
         if self._fleches == 0:
             return 2
         self._fleches -= 1
