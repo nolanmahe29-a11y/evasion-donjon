@@ -1,6 +1,6 @@
 # L'Évasion du Donjon
 
-Projet de Prénom NOM (A) et Prénom NOM (B) - TD13-16 Structures de données & Algorithmique, EIGSI
+Projet de Alois Oréac (A) et Nolan Mahé (B) - TD13-16 Structures de données & Algorithmique, EIGSI
 
 ## Le jeu
 
