@@ -42,5 +42,12 @@ if merlin.get_mana() != 12:
 #     print("KO")
 # if len(agent.plus_court_chemin()) - 1 != 20:      # 20 pas
 #     print("KO")
+from labyrinthe import Labyrinthe, MUR, VIDE
+
+labyrinthe = Labyrinthe("niveaux/niveau1.txt")
+assert labyrinthe.get_depart() == (1, 1)
+assert labyrinthe.get_case(1, 1) == VIDE
+assert labyrinthe.get_case(1, 2) == MUR
+print("Tests du labyrinthe réussis")
 
 print("Fin des tests. Se sont-ils tous bien passés ???")
