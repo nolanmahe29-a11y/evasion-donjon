@@ -16,7 +16,24 @@ def combat(heros: Personnage, monstre: Personnage) -> bool:
     (isinstance(heros, Guerrier) dit si le héros est un Guerrier ; get_armure() donne son armure)."""
     print(f"*** {heros} affronte {monstre} ! ***")
     # À COMPLÉTER
-    pass
+    while heros.get_pv() > 0 and monstre.get_pv() > 0: # tant qu'on a les 2 persos vivants
+        degats_heros = heros.attaquer()
+        monstre.perdre_pv(degats_heros) # on inflige des dégats au monstre
+        print(f"{heros.get_nom()} inflige {degats_heros} dégâts -> {monstre}")
+        if monstre.get_pv() <= 0: # si le monstre est mort
+            print(f"{monstre.get_nom()} est vaincu !")
+            return True
+        degats_monstre = monstre.attaquer() 
+        if isinstance(heros, Guerrier): # si le heros = guerrier
+            armure = heros.get_armure()
+            degats_bloques = min(degats_monstre, armure)
+            degats_subis = degats_monstre - degats_bloques
+            heros.perdre_pv(degats_subis)
+            print(f"{monstre.get_nom()} inflige {degats_monstre} dégâts - {degats_bloques} bloqués par l'armure = {degats_subis} PV perdus -> {heros}")
+        else:
+            heros.perdre_pv(degats_monstre)
+            print(f"{monstre.get_nom()} inflige {degats_monstre} dégâts -> {heros}")
+
 
 
 def entrer_case(heros: Personnage, labyrinthe: Labyrinthe, position: tuple[int, int]) -> bool:
@@ -28,5 +45,8 @@ def entrer_case(heros: Personnage, labyrinthe: Labyrinthe, position: tuple[int, 
     - sinon (couloir, sortie) : il entre."""
     l, c = position
     case = labyrinthe.get_case(l, c)
-    # À COMPLÉTER
-    pass
+
+    if case == MUR:
+        print("Il y a un mur !")
+        return False
+    
