@@ -1,6 +1,6 @@
 # L'Évasion du Donjon
 
-Projet de Nolan Mahe (A) et Aloïs Oreac (B) - TD13-16 Structures de données & Algorithmique, EIGSI
+Projet de Aloïs Oréac (A) et Nolan Mahé (B) - TD13-16 Structures de données & Algorithmique, EIGSI
 
 ## Le jeu
 
