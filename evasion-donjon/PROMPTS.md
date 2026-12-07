@@ -4,6 +4,7 @@ Binôme : Nolan Mahe(A) - Aloïs Oreac (B)
 Outil(s) d'IA utilisé(s) : (ex. Copilot, Claude, ChatGPT... dans VS Code ou dans le navigateur)
 **AGENTS.md donné à l'IA (OBLIGATOIRE)** : comment ? (ex. lu automatiquement par Copilot / copié en CLAUDE.md /
 collé au début de chaque conversation ChatGPT)
+Dans notre cas, nous avons fait en sorte que Copilot lise agents.md automatiquement. Nous avons fait le choix d'utiliser Copilot car il est directement intégrer dans vs code.
 
 > Une entrée par échange **significatif** avec l'IA, écrite **au fil de l'eau** et committée avec le code
 > concerné. Le plus important : ce que vous avez **gardé**, **rejeté**, **vérifié** et **appris**.
