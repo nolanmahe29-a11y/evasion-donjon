@@ -1,0 +1,7 @@
+# environnement virtuel
+.venv/
+
+# fichiers compilés automatiquement par Python
+__pycache__/
+
+
