@@ -11,6 +11,8 @@ Dans notre cas, nous avons fait en sorte que Copilot lise agents.md automatiquem
 > Signalez aussi ce que vous avez codé **sans IA**.
 
 ---
+## Initialisation des personnages
+La partie initialisation des personnages a été faite par nous sans IA.
 
 ## Entrée 1 - AAAA-MM-JJ - Titre court (auteur : A ou B)
 
