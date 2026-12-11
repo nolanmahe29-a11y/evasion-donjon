@@ -28,11 +28,12 @@ def combat(heros: Personnage, monstre: Personnage) -> bool:
             armure = heros.get_armure()
             degats_bloques = min(degats_monstre, armure)
             degats_subis = degats_monstre - degats_bloques
-            heros.subir_degats(degats_subis)
+            heros.subir_degats(degats_monstre)
             print(f"{monstre.get_nom()} inflige {degats_monstre} dégâts - {degats_bloques} bloqués par l'armure = {degats_subis} PV perdus -> {heros}")
         else:
             heros.subir_degats(degats_monstre)
             print(f"{monstre.get_nom()} inflige {degats_monstre} dégâts -> {heros}")
+    return False
 
 
 
