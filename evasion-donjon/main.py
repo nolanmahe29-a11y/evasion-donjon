@@ -5,8 +5,8 @@ from archer import Archer
 from magicien import Magicien
 from labyrinthe import Labyrinthe, DIRECTIONS, SORTIE
 from jeu import entrer_case
-# from agent import Agent          # jalon 2 : enlever le # au début de cette ligne
-
+from agent import Agent         
+    
 
 def choisir(question: str, reponses: list[str]) -> str:
     """Pose la question jusqu'à obtenir une des réponses autorisées (fourni)."""
@@ -52,7 +52,7 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
             print("Vous quittez")
             return
         l, c = position
-        _, dl, dc = DIRECTIONS[deplacement]
+        dl, dc = DIRECTIONS[deplacement]
         nouvelle_position = (l + dl, c + dc)
         if entrer_case(heros, labyrinthe, nouvelle_position):
             position = nouvelle_position

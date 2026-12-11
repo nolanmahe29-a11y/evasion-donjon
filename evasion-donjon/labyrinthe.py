@@ -57,47 +57,43 @@ class Labyrinthe:
         self._grille[l][c] = VIDE
 
     def decrire(self, position: tuple[int, int]) -> None:
-        """Vue du héros, qui ne voit que immédiatement autour de sa case. Exemple d'affichage :
-        Les passages possibles sont : nord, sud."""
+        """Vue du héros dans le noir : il ne voit que les cases juste autour de lui (carré 3 x 3)."""
         l, c = position
         print("Vous êtes ici :")
-        for dl in range(-1, 2):
-            ligne = ""
-            for dc in range(-1, 2):
-                case = self.get_case(l + dl, c + dc)
-                if (dl, dc) == (0, 0):
-                    ligne += Fore.GREEN + "@" + Style.RESET_ALL
-                elif case == MUR:
-                    ligne += Fore.WHITE + "#" + Style.RESET_ALL
-                elif case == SORTIE:
-                    ligne += Fore.YELLOW + "S" + Style.RESET_ALL
-                elif case == POTION:
-                    ligne += Fore.MAGENTA + "P" + Style.RESET_ALL
-                elif case in ("G", "K", "D"):
-                    ligne += Fore.RED + case + Style.RESET_ALL
-                else:
-                    ligne += "."
-            print(ligne)
+
+        # Les 3 lignes autour du héros : au-dessus (l-1), la sienne (l), en dessous (l+1)
+        # (range s'arrête AVANT l+2, donc on obtient bien l-1, l, l+1)
+        for ligne in range(l - 1, l + 2):
+            texte = ""
+            # Les 3 colonnes : à gauche (c-1), la sienne (c), à droite (c+1)
+            for colonne in range(c - 1, c + 2):
+                texte += self._symbole(ligne, colonne, position)
+            print(texte)
 
     def afficher(self, position_heros: tuple[int, int]) -> None:
-        """Vue du héros, en mode lumière : affichage de toute la carte, en couleur (héros @ en vert, monstres en rouge...)."""
-        for l in range(len(self._grille)):
-            ligne = ""
-            for c in range(len(self._grille[l])):
-                case = self.get_case(l, c)
-                if (l, c) == position_heros:
-                    ligne += Fore.GREEN + "@" + Style.RESET_ALL
-                elif case == MUR:
-                    ligne += Fore.WHITE + "#" + Style.RESET_ALL
-                elif case == SORTIE:
-                    ligne += Fore.YELLOW + "S" + Style.RESET_ALL
-                elif case == POTION:
-                    ligne += Fore.MAGENTA + "P" + Style.RESET_ALL
-                elif case in ("G", "K", "D"):
-                    ligne += Fore.RED + case + Style.RESET_ALL
-                else:
-                    ligne += "."
-            print(ligne)
+        """Vue du héros en mode lumière : toute la carte, en couleur."""
+
+        # On parcourt toutes les lignes de la grille...
+        for ligne in range(len(self._grille)):
+            texte = ""
+            # ...et toutes les colonnes de cette ligne
+            for colonne in range(len(self._grille[ligne])):
+                texte += self._symbole(ligne, colonne, position_heros)
+            print(texte)
+
+    def _symbole(self, l: int, c: int, position_heros: tuple[int, int]) -> str:
+        """Le symbole à afficher pour la case (l, c) : en couleur si c'est le héros, sinon selon le contenu de la case."""
+        if (l, c) == position_heros:
+            return Fore.RED + "H" + Style.RESET_ALL # Fore.Couleur = couleur du texte, Style.RESET_ALL = on revient à la couleur par défaut
+        case = self.get_case(l, c)
+        if case == MUR:
+            return Fore.WHITE + "#" + Style.RESET_ALL
+        elif case == SORTIE:
+            return Fore.GREEN + "S" + Style.RESET_ALL
+        elif case == POTION:
+            return Fore.MAGENTA + "P" + Style.RESET_ALL
+        else:
+            return "." # c'est un point sans couleur
 
     # ---------------- Jalon 2 ----------------
 
