@@ -20,31 +20,29 @@ class Agent:
         Retourne la racine de l'arbre."""
         racine = Noeud(self._labyrinthe.get_depart())
         visitees = [racine.get_position()]  # liste des positions déjà visitées (pour éviter les cycles)
-        file = File()
-        file.enfiler(racine)
-        while not file.est_vide():
-            noeud = file.defiler()
+        file = [racine]
+        while file:
+            noeud = file.pop(0)
             position = noeud.get_position()
             for voisin in self._labyrinthe.voisins(position):
                 if voisin not in visitees:
                     visitees.append(voisin)
                     enfant = Noeud(voisin)
                     noeud.ajouter_enfant(enfant)
-                    file.enfiler(enfant)
-        
+                    file.append(enfant)
+        return racine
 
     def chercher_sortie(self, racine: Noeud) -> Noeud | None:
         """Parcours en largeur de l'arbre, comme affichage_largeur() au TD9-10, mais au lieu d'afficher
         chaque nœud, on s'arrête au premier nœud qui est sur la SORTIE et on le retourne.
         None si la sortie n'est pas dans l'arbre."""
-        file = File()
-        file.enfiler(racine)
-        while not file.est_vide():
-            noeud = file.defiler()
+        file = [racine]
+        while file:
+            noeud = file.pop(0)
             if self._labyrinthe.get_case(*noeud.get_position()) == SORTIE:
                 return noeud
             for enfant in noeud.get_enfants():
-                file.enfiler(enfant)
+                file.append(enfant)
         return None
 
     def plus_court_chemin(self) -> list[tuple[int, int]]:

@@ -4,6 +4,8 @@ from magicien import Magicien
 from archer import Archer
 from labyrinthe import Labyrinthe, MUR, VIDE
 from monstre import Monstre
+from labyrinthe import Labyrinthe
+from agent import Agent
 
 print("avec Conan")
 conan = Guerrier("Conan", 40, 6)
@@ -56,19 +58,15 @@ print ("Avec le labyrinthe tout marche bien")
 
 
 # Jalon 2 : enlever les # devant les lignes suivantes
-# print("Jalon 2")
-# from labyrinthe import Labyrinthe
-# from agent import Agent
-# agent = Agent(Guerrier("Agent", 40, 6), Labyrinthe("niveaux/niveau2.txt"))
-# if agent.pertes_au_pire("D") != 35:
-#     print("KO")
-# sortie = agent.chercher_sortie(agent.construire_arbre())
-# if sortie is None or sortie.profondeur() != 20:   # la sortie est à 20 pas de la racine
-#     print("KO")
-# if len(agent.plus_court_chemin()) - 1 != 20:      # 20 pas
-#     print("KO")
-from labyrinthe import Labyrinthe, MUR, VIDE
-
+print("Jalon 2")
+agent = Agent(Guerrier("Agent", 40, 6), Labyrinthe("niveaux/niveau2.txt"))
+if agent.pertes_au_pire("D") != 35:
+    print("KO11")
+sortie = agent.chercher_sortie(agent.construire_arbre())
+if sortie is None or sortie.profondeur() != 20:   # la sortie est à 20 pas de la racine
+    print("KO12")
+if len(agent.plus_court_chemin()) - 1 != 20:      # 20 pas
+    print("KO13")
 
 
 print("Fin des tests. Se sont-ils tous bien passés ???")
