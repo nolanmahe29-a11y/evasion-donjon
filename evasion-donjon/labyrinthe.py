@@ -1,4 +1,5 @@
 import os
+from turtle import position
 
 
 from colorama import Fore, Style, just_fix_windows_console
@@ -102,5 +103,10 @@ class Labyrinthe:
 
     def voisins(self, position: tuple[int, int]) -> list[tuple[int, int]]:
         """Les cases voisines (nord, sud, ouest, est) qui ne sont pas des murs."""
-        # À COMPLÉTER au jalon 2
-        pass
+       l, c = position
+       voisins = []
+        # Les 4 cases autour : haut, bas, gauche, droite
+       for case in [(l - 1, c), (l + 1, c), (l, c - 1), (l, c + 1)]: # on regarde les 4 cases autour de nous
+          if self.get_case(case[0], case[1]) != MUR: 
+          voisins.append(case) # on ajoute la case à la liste des voisins si ce n'est pas un mur
+       return voisins
