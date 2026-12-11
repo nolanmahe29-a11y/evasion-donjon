@@ -1,6 +1,9 @@
 """Tests : lancer « python tests.py ». À compléter avec VOS propres tests (au moins un par classe)."""
 from guerrier import Guerrier
 from magicien import Magicien
+from archer import Archer
+from labyrinthe import Labyrinthe, MUR, VIDE
+from monstre import Monstre
 
 print("avec Conan")
 conan = Guerrier("Conan", 40, 6)
@@ -27,7 +30,25 @@ if merlin.get_mana() != 12:
     print("KO")
 
 # À COMPLÉTER : des tests pour Archer, Monstre, Labyrinthe...
-# ...
+print("avec Isidor")
+isidor = Archer("Isidor", 35, 8, 30)
+isidor.subir_degats(100)
+if isidor.get_pv() != 0 :        # pas de PV négatifs
+    print("KO")
+if isidor.attaquer() != 6 :
+    print("KO")
+
+print("avec Godfrey")
+godfrey = Monstre("Godfrey", 45,2,8)
+if godfrey.attaquer() < 2 and godfrey.attaquer() > 8:
+    print("Dingue !)")
+
+
+labyrinthe = Labyrinthe("niveaux/niveau1.txt")
+assert labyrinthe.get_depart() == (1, 1)
+assert labyrinthe.get_case(1, 1) == VIDE
+assert labyrinthe.get_case(1, 2) == MUR
+print("Tests du labyrinthe réussis")
 
 
 # Jalon 2 : enlever les # devant les lignes suivantes
@@ -44,10 +65,6 @@ if merlin.get_mana() != 12:
 #     print("KO")
 from labyrinthe import Labyrinthe, MUR, VIDE
 
-labyrinthe = Labyrinthe("niveaux/niveau1.txt")
-assert labyrinthe.get_depart() == (1, 1)
-assert labyrinthe.get_case(1, 1) == VIDE
-assert labyrinthe.get_case(1, 2) == MUR
-print("Tests du labyrinthe réussis")
+
 
 print("Fin des tests. Se sont-ils tous bien passés ???")
