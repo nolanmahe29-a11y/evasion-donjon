@@ -1,8 +1,7 @@
 import os
 from turtle import position
-
-
 from colorama import Fore, Style, just_fix_windows_console
+from monstre import BESTIAIRE
 
 just_fix_windows_console()   
 print(Fore.RED + "G" + Style.RESET_ALL)  # pour que les couleurs marchent dans le terminal Windows
@@ -92,6 +91,8 @@ class Labyrinthe:
             return Fore.GREEN + "S" + Style.RESET_ALL
         elif case == POTION:
             return Fore.MAGENTA + "P" + Style.RESET_ALL
+        elif case in BESTIAIRE:
+            return Fore.YELLOW + case + Style.RESET_ALL
         else:
             return "." # c'est un point sans couleur
 

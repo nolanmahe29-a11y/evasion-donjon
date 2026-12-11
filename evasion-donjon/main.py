@@ -41,9 +41,9 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
       - si le héros est entré : il change de position ; si c'est la SORTIE -> VICTOIRE !
     Si le héros meurt : GAME OVER."""
     position = labyrinthe.get_depart()
-    if lumiere:
-        labyrinthe.afficher(position)
     while heros.get_pv() > 0:
+        if lumiere:
+                labyrinthe.afficher(position)
         if not lumiere:
             labyrinthe.decrire(position)
         print(heros)
@@ -52,7 +52,7 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
             print("Vous quittez")
             return
         l, c = position
-        _,dl, dc = DIRECTIONS[deplacement]
+        _, dl, dc = DIRECTIONS[deplacement]
         nouvelle_position = (l + dl, c + dc)
         if entrer_case(heros, labyrinthe, nouvelle_position):
             position = nouvelle_position

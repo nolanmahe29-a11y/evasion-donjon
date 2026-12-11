@@ -90,3 +90,29 @@ Gardé / rejeté : Donc on a répéré le probleme il manque un élément nom de
 Vérifié: après avoir fait la modification en rajoutant _, pour récupérer la donner mais pas l'utiliser car c'est juste du texte on obtient _, dl, dc = DIRECTIONS[deplacement] et le déplacement refonctionne 
 
 Appris: Cela nous a appris a bien vérifié la forme des données et meme si une valeurs nous emble inutile tant qu'elle est la il faut la mettre pour éviter les erreurs 
+
+
+
+
+
+
+
+Prompt ia Jalon 2:
+D'où vient le probleme dans notre main => utilisation de l'ia
+Objetcif :  Trouver notre erreur dans le main lorsqu'on lance le jeu et qu'on ne voit pas les monstre et qu'en mode lumiere la map ne s'affiche pas.
+Prompt : Lorsque je lance le main et que je mets jouer en lumiere je ne vois pas les monstres et la carte ne rafraichie pas et pareil lorsque je met pas en lumiere je peux allez au bout sans croiser de monstre pourquoi ?
+Résultat : 
+Il y a deux problèmes d’affichage dans labyrinthe.py :
+
+La fonction _symbole affiche les murs, la sortie et les potions, mais renvoie . pour les autres cases. Les monstres (G, K, D) sont donc invisibles, en mode lumière comme dans la vue rapprochée.
+En mode lumière, jouer affiche la carte une seule fois avant les déplacements : elle ne se rafraîchit pas ensuite.
+Pour les rencontres, entrer_case lance bien un combat quand le héros entre sur une case monstre. J’ai vérifié les deux cartes actuelles : aucune route vers la sortie ne permet d’éviter tous les monstres. Donc, si tu atteins la sortie sans voir le message de combat, vérifie que tu lances bien cette version du jeu et le niveau attendu.
+
+Je n’ai pas modifié le code, puisque tu demandais pourquoi.
+
+Gardé / rejeté : On garde ce que dit l'IA  
+
+Vérifié: L'ia avait juste, après avoir vérifié et fait les changement dans la fonction symbole les monstre s'affichent bien sur la carte et en faisant en sorte que l'appel afficher de la carte soit dans la boucle plutot que avant on a réussi à ce que la carte se rafraichissent bien.
+
+Appris: On a appris que il faut bien mettre l'affichage de la carte dans la boucle après chaque déplacement pour qu'elle se mette à jour.
+On a également appris qu'il faut bien suivre le trajet et les cases traversées pour réaliser si il y a un problème d’affichage ou qu'il s'agissent d'un problème de collision ou de combat.
