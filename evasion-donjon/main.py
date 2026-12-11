@@ -1,4 +1,8 @@
 """L'Évasion du Donjon - point d'entrée du jeu : python main.py"""
+from turtle import mode
+
+from turtle import mode
+
 from personnage import Personnage
 from guerrier import Guerrier
 from archer import Archer
@@ -66,17 +70,15 @@ def main() -> None:
     print("=== L'Évasion du Donjon ===")
     mode = choisir("1. Jouer seul   2. Jouer seul (mode lumière)   3. Utiliser un agent\n> ",["1", "2", "3"])
     niveau = choisir("1. Niveau 1   2. Niveau 2\n> ", ["1", "2"])
-    if mode in ("1", "2"):
-        jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
-    else:
-        choix_agent = choisir("3. Agent : plus court chemin   4. Agent : chemin sûr\n> ",["3", "4"])
     if niveau == "1":
         labyrinthe = Labyrinthe("niveaux/niveau1.txt")
     else:
         labyrinthe = Labyrinthe("niveaux/niveau2.txt")
     if mode in ("1", "2"):
         jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
-    elif choix_agent == "3":
+    else:
+        choix_agent = choisir("4. Agent : plus court chemin   5. Agent : chemin sûr\n> ",["3", "4"])
+    if choix_agent == "4":
         heros = choisir_heros()
         agent = Agent(heros, labyrinthe)
         chemin = agent.plus_court_chemin()
@@ -86,7 +88,7 @@ def main() -> None:
                 print(f"  ({l}, {c})")
         else:
             print("Aucun chemin trouvé.")
-    elif choix_agent == "4":
+    elif choix_agent == "5":
         heros = choisir_heros()
         agent = Agent(heros, labyrinthe)
         chemin = agent.plus_court_chemin()
