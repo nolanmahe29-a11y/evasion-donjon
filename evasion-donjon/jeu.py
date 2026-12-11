@@ -49,4 +49,16 @@ def entrer_case(heros: Personnage, labyrinthe: Labyrinthe, position: tuple[int, 
     if case == MUR:
         print("aie, un mur !")
         return False
-    
+    if case in BESTIAIRE:
+        monstre = creer_monstre(case)
+        if combat(heros, monstre):
+            labyrinthe.vider_case(l, c)
+            return True
+        else:
+            print("GAME OVER !")
+            return False
+    if case == POTION:
+        heros.boire_potion()
+        labyrinthe.vider_case(l, c)
+        return True
+    return True
