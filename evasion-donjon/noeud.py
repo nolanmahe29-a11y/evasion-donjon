@@ -27,5 +27,7 @@ class Noeud:
 
     def profondeur(self) -> int:
         """Nombre de pas depuis la racine : 0 pour la racine, sinon 1 + la profondeur du parent (récursif !)."""
-        # À COMPLÉTER
-        pass
+        if self._parent is None:
+            return 0
+        else:
+            return 1 + self._parent.profondeur()
