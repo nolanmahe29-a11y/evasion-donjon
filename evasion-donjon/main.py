@@ -77,7 +77,7 @@ def main() -> None:
     if mode in ("1", "2"):
         jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
     else:
-        choix_agent = choisir("4. Agent : plus court chemin   5. Agent : chemin sûr\n> ",["3", "4"])
+        choix_agent = choisir("4. Agent : plus court chemin   5. Agent : chemin sûr\n> ",["4", "5"])
     if choix_agent == "4":
         heros = choisir_heros()
         agent = Agent(heros, labyrinthe)
