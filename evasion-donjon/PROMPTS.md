@@ -18,6 +18,21 @@ La partie initialisation des personnages a été faite par nous sans IA.
 
 - **Objectif** : ce que je voulais obtenir
 - **Prompt** (copier le prompt exact) :
+1 er prompt :
+Je souhaite maintenant travailler sur la classe Labyrinthe dans labyrinthe.py.
+
+Le labyrinthe est stocké dans un fichier texte et doit être transformé en grille (liste de listes de caractères).
+
+Aide-moi à compléter progressivement les méthodes suivantes :
+
+init() : lire le fichier et repérer la position H du départ ;
+get_depart() ;
+get_case() : retourner "#" si les coordonnées sont en dehors de la grille ;
+vider_case() ;
+decrire() : afficher uniquement les directions accessibles depuis une position ;
+afficher() : afficher toute la carte avec les couleurs de colorama et la position actuelle du héros.
+Je veux comprendre comment parcourir une liste de listes et gérer les coordonnées.
+Commence uniquement par init(), explique-moi le fonctionnement et attends ma validation avant de passer à la méthode suivante.
   ```
   ...
   ```
@@ -44,3 +59,16 @@ La partie initialisation des personnages a été faite par nous sans IA.
 
 - Ce que l'IA nous a fait gagner :
 - Ce qu'elle a mal fait / ce qu'on a dû corriger :
+
+
+
+
+
+
+
+
+Prompt ia Jalon 2:
+D'où vient le probleme dans notre main => utilisation de l'ia
+Objetcif :  Trouver notre erreur dans le main lorsqu'on veut bouger car ça ne marche pas
+Prompt : Nous ne comprenons pas pourquoi le déplacement ne marche pas. D'où vient le probleme ? Es-ce sur le dl/dc ?
+Résultat : 
