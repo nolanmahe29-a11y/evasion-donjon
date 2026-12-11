@@ -10,7 +10,7 @@ print(Fore.RED + "G" + Style.RESET_ALL)  # pour que les couleurs marchent dans l
 # Les symboles de la carte
 MUR = "#"
 VIDE = "."
-DEPART = "G"
+DEPART = "H"
 SORTIE = "S"
 POTION = "P"
 
@@ -84,7 +84,7 @@ class Labyrinthe:
     def _symbole(self, l: int, c: int, position_heros: tuple[int, int]) -> str:
         """Le symbole à afficher pour la case (l, c) : en couleur si c'est le héros, sinon selon le contenu de la case."""
         if (l, c) == position_heros:
-            return Fore.RED + "G" + Style.RESET_ALL # Fore.Couleur = couleur du texte, Style.RESET_ALL = on revient à la couleur par défaut
+            return Fore.RED + "H" + Style.RESET_ALL # Fore.Couleur = couleur du texte, Style.RESET_ALL = on revient à la couleur par défaut
         case = self.get_case(l, c)
         if case == MUR:
             return Fore.WHITE + "#" + Style.RESET_ALL
