@@ -15,21 +15,37 @@ class Agent:
         self._labyrinthe: Labyrinthe = labyrinthe
 
     def construire_arbre(self) -> Noeud:
-        """Construit l'arbre des chemins, niveau par niveau, à partir du départ (la racine).
-        Chaque case n'apparaît qu'UNE fois dans l'arbre (voir le pseudo-code dans le sujet).
-        Étape 6 : les cases dont le symbole est dans `eviter` sont traitées comme des murs."""
+        """Construit l'arbre de tous les chemins possibles depuis le départ, en évitant les murs.
+        Chaque nœud contient la position du héros et la liste de ses enfants (les positions voisines).
+        Retourne la racine de l'arbre."""
         racine = Noeud(self._labyrinthe.get_depart())
-        deja_dans_arbre: list[tuple[int, int]] = [racine.get_position()]
-        file: list[Noeud] = [racine]          # la file du TD9-10 : enfiler = append, défiler = pop(0)
-        # À COMPLÉTER
-        return racine
+        visitees = [racine.get_position()]  # liste des positions déjà visitées (pour éviter les cycles)
+        file = File()
+        file.enfiler(racine)
+        while not file.est_vide():
+            noeud = file.defiler()
+            position = noeud.get_position()
+            for voisin in self._labyrinthe.voisins(position):
+                if voisin not in visitees:
+                    visitees.append(voisin)
+                    enfant = Noeud(voisin)
+                    noeud.ajouter_enfant(enfant)
+                    file.enfiler(enfant)
+        
 
     def chercher_sortie(self, racine: Noeud) -> Noeud | None:
         """Parcours en largeur de l'arbre, comme affichage_largeur() au TD9-10, mais au lieu d'afficher
         chaque nœud, on s'arrête au premier nœud qui est sur la SORTIE et on le retourne.
         None si la sortie n'est pas dans l'arbre."""
-        # À COMPLÉTER
-        pass
+        file = File()
+        file.enfiler(racine)
+        while not file.est_vide():
+            noeud = file.defiler()
+            if self._labyrinthe.get_case(*noeud.get_position()) == SORTIE:
+                return noeud
+            for enfant in noeud.get_enfants():
+                file.enfiler(enfant)
+        return None
 
     def plus_court_chemin(self) -> list[tuple[int, int]]:
         """Construit l'arbre, cherche le nœud de la sortie, puis remonte de parent en parent
