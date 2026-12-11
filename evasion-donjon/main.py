@@ -64,15 +64,37 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
 
 def main() -> None:
     print("=== L'Évasion du Donjon ===")
-    mode = choisir("1. Jouer   2. Jouer (mode lumiere)\n> ", ["1", "2"])
-    # Jalon 2 : ajouter au menu  3. Agent : plus court chemin   4. Agent : chemin sûr
-    niveau = choisir("Niveau 1 ou 2 ? ", ["1", "2"])
+    mode = choisir("1. Jouer seul   2. Jouer seul (mode lumière)   3. Utiliser un agent\n> ",["1", "2", "3"])
+    niveau = choisir("1. Niveau 1   2. Niveau 2\n> ", ["1", "2"])
+    if mode in ("1", "2"):
+        jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
+    else:
+        choix_agent = choisir("3. Agent : plus court chemin   4. Agent : chemin sûr\n> ",["3", "4"])
     if niveau == "1":
         labyrinthe = Labyrinthe("niveaux/niveau1.txt")
     else:
         labyrinthe = Labyrinthe("niveaux/niveau2.txt")
     if mode in ("1", "2"):
         jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
+    elif choix_agent == "3":
+        heros = choisir_heros()
+        agent = Agent(heros, labyrinthe)
+        chemin = agent.plus_court_chemin()
+        if chemin:
+            print("Chemin trouvé :")
+            for l, c in chemin:
+                print(f"  ({l}, {c})")
+        else:
+            print("Aucun chemin trouvé.")
+    elif choix_agent == "4":
+        heros = choisir_heros()
+        agent = Agent(heros, labyrinthe)
+        chemin = agent.plus_court_chemin()
+        if chemin:
+            pv_restants = agent.pv_au_pire(chemin)
+            print(f"PV restants à la sortie : {pv_restants}")
+        else:
+            print("Aucun chemin trouvé.")
 
 
 if __name__ == "__main__":
