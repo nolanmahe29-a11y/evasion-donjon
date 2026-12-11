@@ -87,6 +87,6 @@ Oui, le problème vient du déballage dans main.py, pas des valeurs de dl et dc 
 
 Gardé / rejeté : Donc on a répéré le probleme il manque un élément nom devant donc on garde cette explication et on va faire la modification 
 
-Vérifié: après avoir fait la modification en rajoutant _, dans _, dl, dc = DIRECTIONS[deplacement] le déplacement refonctionne 
+Vérifié: après avoir fait la modification en rajoutant _, pour récupérer la donner mais pas l'utiliser car c'est juste du texte on obtient _, dl, dc = DIRECTIONS[deplacement] et le déplacement refonctionne 
 
-Appris:
+Appris: Cela nous a appris a bien vérifié la forme des données et meme si une valeurs nous emble inutile tant qu'elle est la il faut la mettre pour éviter les erreurs 
