@@ -10,7 +10,7 @@ print(Fore.RED + "G" + Style.RESET_ALL)  # pour que les couleurs marchent dans l
 # Les symboles de la carte
 MUR = "#"
 VIDE = "."
-DEPART = "H"
+DEPART = "G"
 SORTIE = "S"
 POTION = "P"
 
