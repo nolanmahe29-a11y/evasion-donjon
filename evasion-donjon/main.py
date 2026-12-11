@@ -52,7 +52,7 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
             print("Vous quittez")
             return
         l, c = position
-        dl, dc = DIRECTIONS[deplacement]
+        _, dl, dc = DIRECTIONS[deplacement]
         nouvelle_position = (l + dl, c + dc)
         if entrer_case(heros, labyrinthe, nouvelle_position):
             position = nouvelle_position

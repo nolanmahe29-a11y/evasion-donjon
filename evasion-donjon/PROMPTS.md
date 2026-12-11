@@ -83,3 +83,10 @@ D'où vient le probleme dans notre main => utilisation de l'ia
 Objetcif :  Trouver notre erreur dans le main lorsqu'on veut bouger car ça ne marche pas
 Prompt : Nous ne comprenons pas pourquoi le déplacement ne marche pas. D'où vient le probleme ? Es-ce sur le dl/dc ?
 Résultat : 
+Oui, le problème vient du déballage dans main.py, pas des valeurs de dl et dc : chaque direction contient trois éléments (nom, déplacement de ligne, déplacement de colonne), mais le code n’en récupérait que deux. Cela provoquait une erreur dès la première touche de déplacement.
+
+Gardé / rejeté : Donc on a répéré le probleme il manque un élément nom devant donc on garde cette explication et on va faire la modification 
+
+Vérifié: après avoir fait la modification en rajoutant _, dans _, dl, dc = DIRECTIONS[deplacement] le déplacement refonctionne 
+
+Appris:
