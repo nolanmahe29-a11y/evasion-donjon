@@ -14,9 +14,9 @@ class Agent:
         self._heros: Guerrier = heros
         self._labyrinthe: Labyrinthe = labyrinthe
 
-    def construire_arbre(self) -> Noeud:
+    def construire_arbre(self, a_eviter: list[tuple[int, int]] | None = None) -> Noeud:
         """Construit l'arbre de tous les chemins possibles depuis le départ, en évitant les murs.
-        Chaque nœud contient la position du héros et la liste de ses enfants (les positions voisines).
+        Les cases de a_eviter sont traitées comme des murs.
         Retourne la racine de l'arbre."""
         racine = Noeud(self._labyrinthe.get_depart())
         visitees = [racine.get_position()]  # liste des positions déjà visitées (pour éviter les cycles)
@@ -25,7 +25,7 @@ class Agent:
             noeud = file.pop(0)
             position = noeud.get_position()
             for voisin in self._labyrinthe.voisins(position):
-                if voisin not in visitees:
+                if voisin not in visitees and (a_eviter is None or voisin not in a_eviter):
                     visitees.append(voisin)
                     enfant = Noeud(voisin)
                     noeud.ajouter_enfant(enfant)
@@ -45,10 +45,12 @@ class Agent:
                 file.append(enfant)
         return None
 
-    def plus_court_chemin(self) -> list[tuple[int, int]]:
+    def plus_court_chemin(
+        self, a_eviter: list[tuple[int, int]] | None = None
+    ) -> list[tuple[int, int]]:
         """Construit l'arbre, cherche le nœud de la sortie, puis remonte de parent en parent
-        jusqu'à la racine. Retourne la liste des positions, du départ à la sortie ([] si pas de chemin)."""
-        racine = self.construire_arbre()
+        jusqu'à la racine. Les cases de a_eviter sont considérées comme des murs."""
+        racine = self.construire_arbre(a_eviter)
         sortie = self.chercher_sortie(racine)
         if sortie is None:
             return []
@@ -73,8 +75,8 @@ class Agent:
                 print("Potion trouvée !")
             elif case == SORTIE:
                 print("Sortie atteinte !")
-            entrer_case(self._heros, self._labyrinthe, l, c)
-            self._labyrinthe.afficher(self._heros)
+            entrer_case(self._heros, self._labyrinthe, (l, c))
+            self._labyrinthe.afficher((l, c))
             time.sleep(pause)
             if self._heros.get_pv() <= 0:
                 print("Le héros est mort...")
@@ -97,12 +99,16 @@ class Agent:
         un monstre enlève ses pertes au pire, une potion rend 15 PV (sans dépasser le maximum).
         Retourne 0 si le guerrier meurt en route."""
         pv = self._heros.get_pv()
+        cases_consommees: set[tuple[int, int]] = set()
         for l, c in chemin:
             case = self._labyrinthe.get_case(l, c)
-            if case in BESTIAIRE:
+            position = (l, c)
+            if position not in cases_consommees and case in BESTIAIRE:
                 pv -= self.pertes_au_pire(case)
-            elif case == POTION:
+                cases_consommees.add(position)
+            elif position not in cases_consommees and case == POTION:
                 pv = min(pv + 15, self._heros.get_pv_max())
+                cases_consommees.add(position)
             if pv <= 0:
                 return 0
         return pv

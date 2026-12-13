@@ -27,8 +27,6 @@ def choisir_heros() -> Personnage:
         return Archer(nom, 40, 0.85, 15)
     elif choix == "3":
         return Magicien(nom, 30, 40)
-    elif choix == "4":
-        return Agent(nom, 40, 6)  
 
 
 def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
@@ -64,37 +62,50 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
 
 def main() -> None:
     print("=== L'Évasion du Donjon ===")
-    mode = choisir("1. Jouer seul   2. Jouer seul (mode lumière)   3. Utiliser un agent\n> ",["1", "2", "3"])
+    mode = choisir(
+        "1. Jouer normal   2. Jouer en mode lumière   "
+        "3. Agent : plus court chemin   4. Agent : chemin sûr\n> ",
+        ["1", "2", "3", "4"],
+    )
     niveau = choisir("1. Niveau 1   2. Niveau 2\n> ", ["1", "2"])
     if niveau == "1":
         labyrinthe = Labyrinthe("niveaux/niveau1.txt")
     else:
         labyrinthe = Labyrinthe("niveaux/niveau2.txt")
     if mode in ("1", "2"):
-        jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
+       heros = choisir_heros()
+       jouer(heros, labyrinthe, lumiere=(mode == "2"))
     else:
-        choix_agent = choisir("4. Agent : plus court chemin   5. Agent : chemin sûr\n> ",["4", "5"])
-        if choix_agent == "4":
-            agent = Guerrier(nom,40,6)
+        agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
+        if mode == "3":
             chemin = agent.plus_court_chemin()
             if chemin:
-                print("Chemin trouvé :")
-                for l, c in chemin:
-                    print(f"  ({l}, {c})")
+                agent.suivre(chemin)
+            else:
+                print("Aucun chemin trouvé.")
         else:
-            print("Aucun chemin trouvé.")
-    elif choix_agent == "5":
-        heros = choisir_heros()
-        agent = Agent(heros, labyrinthe)
-        chemin = agent.plus_court_chemin()
-        if chemin:
-            pv_restants = agent.pv_au_pire(chemin)
-            print(f"PV restants à la sortie : {pv_restants}")
-        else:
-            print("Aucun chemin trouvé.")
+            a_eviter: list[tuple[int, int]] = []
+            while True:
+                chemin = agent.plus_court_chemin(a_eviter)
+                if not chemin:
+                    print("Aucun chemin sûr trouvé. L'agent reste à l'abri.")
+                    break
+
+                pv_restants = agent.pv_au_pire(chemin)
+                if pv_restants > 0:
+                    print(f"Chemin sûr trouvé. PV restants prévus : {pv_restants}")
+                    agent.suivre(chemin)
+                    break
+
+                print(f"Trop dangereux ! PV au pire : 0. Chemin : {chemin}")
+                nouvelles_cases = [
+                    case for case in chemin[1:-1] if case not in a_eviter
+                ]
+                if not nouvelles_cases:
+                    print("Aucun autre chemin à essayer. L'agent reste à l'abri.")
+                    break
+                a_eviter.extend(nouvelles_cases)
 
 
 if __name__ == "__main__":
     main()
-
-# il faut bien remettre l'indentation et mettre la fonction suivre dans le menu

@@ -55,18 +55,16 @@ class Labyrinthe:
         self._grille[l][c] = VIDE
 
     def decrire(self, position: tuple[int, int]) -> None:
-        """Vue du héros dans le noir : il ne voit que les cases juste autour de lui (carré 3 x 3)."""
+        """Affiche les directions accessibles depuis la position du héros."""
         l, c = position
-        print("Vous êtes ici :")
-
-        # Les 3 lignes autour du héros : au-dessus (l-1), la sienne (l), en dessous (l+1)
-        # (range s'arrête AVANT l+2, donc on obtient bien l-1, l, l+1)
-        for ligne in range(l - 1, l + 2):
-            texte = ""
-            # Les 3 colonnes : à gauche (c-1), la sienne (c), à droite (c+1)
-            for colonne in range(c - 1, c + 2):
-                texte += self._symbole(ligne, colonne, position)
-            print(texte)
+        passages = []
+        for nom, dl, dc in DIRECTIONS.values():
+            if self.get_case(l + dl, c + dc) != MUR:
+                passages.append(nom)
+        if passages:
+            print("Les passages possibles sont : " + ", ".join(passages))
+        else:
+            print("Aucun passage possible.")
 
     def afficher(self, position_heros: tuple[int, int]) -> None:
         """Vue du héros en mode lumière : toute la carte, en couleur."""
