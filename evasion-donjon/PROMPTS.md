@@ -116,3 +116,4 @@ Vérifié: L'ia avait juste, après avoir vérifié et fait les changement dans 
 
 Appris: On a appris que il faut bien mettre l'affichage de la carte dans la boucle après chaque déplacement pour qu'elle se mette à jour.
 On a également appris qu'il faut bien suivre le trajet et les cases traversées pour réaliser si il y a un problème d’affichage ou qu'il s'agissent d'un problème de collision ou de combat.
+
