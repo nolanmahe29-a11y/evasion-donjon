@@ -46,7 +46,7 @@ if isidor.get_pv() != 0:
 
 print("avec Godfrey")
 godfrey = Monstre("Godfrey", 45,2,8)
-if godfrey.attaquer() < 2 and godfrey.attaquer() > 8:
+if godfrey.attaquer() < 2 or godfrey.attaquer() > 8:
     print("Dingue !")
 
 

@@ -1,5 +1,4 @@
 import os
-from turtle import position
 from colorama import Fore, Style, just_fix_windows_console
 from monstre import BESTIAIRE
 

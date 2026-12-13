@@ -1,8 +1,4 @@
 """L'Évasion du Donjon - point d'entrée du jeu : python main.py"""
-from turtle import mode
-
-from turtle import mode
-
 from personnage import Personnage
 from guerrier import Guerrier
 from archer import Archer
@@ -78,14 +74,13 @@ def main() -> None:
         jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
     else:
         choix_agent = choisir("4. Agent : plus court chemin   5. Agent : chemin sûr\n> ",["4", "5"])
-    if choix_agent == "4":
-        heros = choisir_heros()
-        agent = Agent(heros, labyrinthe)
-        chemin = agent.plus_court_chemin()
-        if chemin:
-            print("Chemin trouvé :")
-            for l, c in chemin:
-                print(f"  ({l}, {c})")
+        if choix_agent == "4":
+            agent = Guerrier(nom,40,6)
+            chemin = agent.plus_court_chemin()
+            if chemin:
+                print("Chemin trouvé :")
+                for l, c in chemin:
+                    print(f"  ({l}, {c})")
         else:
             print("Aucun chemin trouvé.")
     elif choix_agent == "5":
@@ -101,3 +96,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# il faut bien remettre l'indentation et mettre la fonction suivre dans le menu
