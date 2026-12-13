@@ -85,12 +85,8 @@ def main() -> None:
                 print("Aucun chemin trouvé.")
         else:
             a_eviter: list[tuple[int, int]] = []
-            while True:
-                chemin = agent.plus_court_chemin(a_eviter)
-                if not chemin:
-                    print("Aucun chemin sûr trouvé. L'agent reste à l'abri.")
-                    break
-
+            chemin = agent.plus_court_chemin(a_eviter)
+            while chemin:
                 pv_restants = agent.pv_au_pire(chemin)
                 if pv_restants > 0:
                     print(f"Chemin sûr trouvé. PV restants prévus : {pv_restants}")
@@ -98,13 +94,13 @@ def main() -> None:
                     break
 
                 print(f"Trop dangereux ! PV au pire : 0. Chemin : {chemin}")
-                nouvelles_cases = [
-                    case for case in chemin[1:-1] if case not in a_eviter
-                ]
-                if not nouvelles_cases:
-                    print("Aucun autre chemin à essayer. L'agent reste à l'abri.")
-                    break
-                a_eviter.extend(nouvelles_cases)
+                if len(chemin) <= 2:
+                    chemin = []
+                else:
+                    a_eviter.extend(chemin[1:-1])
+                    chemin = agent.plus_court_chemin(a_eviter)
+            if not chemin:
+                print("Aucun chemin sûr trouvé. L'agent reste à l'abri.")
 
 
 if __name__ == "__main__":

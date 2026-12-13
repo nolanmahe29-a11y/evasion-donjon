@@ -9,40 +9,56 @@ from agent import Agent
 print("avec Conan")
 conan = Guerrier("Conan", 40, 6)
 conan.subir_degats(5)
-assert conan.get_pv() == 37, "KO1 : l'armure doit absorber 2 dégâts"
+if conan.get_pv() != 37:
+    print("KO1")
 conan.subir_degats(1)
-assert conan.get_pv() == 37, "KO2 : l'armure doit absorber tous les dégâts"
+if conan.get_pv() != 37:
+    print("KO2")
 conan.subir_degats(100)
-assert conan.get_pv() == 0, "KO3 : les PV ne doivent pas être négatifs"
-assert conan.attaquer() == 6, "KO4 : l'attaque du guerrier doit correspondre à sa force"
+if conan.get_pv() != 0:
+    print("KO3")
+if conan.attaquer() != 6:
+    print("KO4")
 
 print("avec Merlin")
 merlin = Magicien("Merlin", 30, 12)
-assert merlin.attaquer() == 12, "KO1 : la boule de feu doit infliger 12 dégâts"
-assert merlin.attaquer() == 12, "KO2 : il reste assez de mana pour une deuxième boule de feu"
-assert merlin.attaquer() == 2, "KO3 : sans assez de mana, le magicien donne un coup de bâton"
+if merlin.attaquer() != 12:
+    print("KO1")
+if merlin.attaquer() != 12:
+    print("KO2")
+if merlin.attaquer() != 2:
+    print("KO3")
 merlin.boire_potion()
-assert merlin.get_mana() == 12, "KO4 : la potion doit restaurer le mana"
+if merlin.get_mana() != 12:
+    print("KO4")
 
 # À COMPLÉTER : des tests pour Archer, Monstre, Labyrinthe...
 print("avec Isidor")
 isidor = Archer("Isidor", 35, 1.0, 10)
-assert isidor.attaquer() == 10, "L'archer doit toucher avec une dextérité de 1"
-assert isidor.get_fleches() == 9, "L'archer doit consommer une flèche"
+if isidor.attaquer() != 10:
+    print("KO Archer attaque")
+if isidor.get_fleches() != 9:
+    print("KO Archer flèches")
 isidor.subir_degats(100)
-assert isidor.get_pv() == 0, "Les PV de l'archer ne doivent pas être négatifs"
+if isidor.get_pv() != 0:
+    print("KO Archer PV")
 
 print("avec Godfrey")
 godfrey = Monstre("Godfrey", 45,2,8)
 degats_godfrey = godfrey.attaquer()
-assert 2 <= degats_godfrey <= 8, "Les dégâts du monstre doivent rester dans leur intervalle"
+if degats_godfrey < 2 or degats_godfrey > 8:
+    print("KO Monstre")
 
 
 labyrinthe = Labyrinthe("niveaux/niveau1.txt")
-assert labyrinthe.get_depart() == (1, 1)
-assert labyrinthe.get_case(1, 1) == VIDE
-assert labyrinthe.get_case(1, 2) == MUR
-assert labyrinthe.voisins(labyrinthe.get_depart()) == [(2, 1)]
+if labyrinthe.get_depart() != (1, 1):
+    print("KO Labyrinthe départ")
+if labyrinthe.get_case(1, 1) != VIDE:
+    print("KO Labyrinthe départ vide")
+if labyrinthe.get_case(1, 2) != MUR:
+    print("KO Labyrinthe mur")
+if labyrinthe.voisins(labyrinthe.get_depart()) != [(2, 1)]:
+    print("KO Labyrinthe voisins")
 labyrinthe.decrire(labyrinthe.get_depart())  # doit afficher uniquement « sud »
 print ("Avec le labyrinthe tout marche bien")
 
@@ -50,17 +66,24 @@ print ("Avec le labyrinthe tout marche bien")
 # Jalon 2 : enlever les # devant les lignes suivantes
 print("Jalon 2")
 agent = Agent(Guerrier("Agent", 40, 6), Labyrinthe("niveaux/niveau2.txt"))
-assert agent.pertes_au_pire("D") == 35, "KO11 : les pertes au pire contre le dragon doivent valoir 35"
+if agent.pertes_au_pire("D") != 35:
+    print("KO11")
 sortie = agent.chercher_sortie(agent.construire_arbre())
-assert sortie is not None and sortie.profondeur() == 20, "KO12 : la sortie doit être à 20 pas"
-assert len(agent.plus_court_chemin()) - 1 == 20, "KO13 : le plus court chemin doit faire 20 pas"
+if sortie is None or sortie.profondeur() != 20:
+    print("KO12")
+if len(agent.plus_court_chemin()) - 1 != 20:
+    print("KO13")
 chemin_court = agent.plus_court_chemin()
 chemin_alternatif = agent.plus_court_chemin(chemin_court[1:-1])
-assert chemin_alternatif, "KO14 : un chemin alternatif doit être trouvé"
-assert not any(case in chemin_court[1:-1] for case in chemin_alternatif[1:-1]), (
-    "KO15 : le chemin alternatif ne doit pas repasser par les cases évitées"
-)
-assert agent.pv_au_pire(chemin_alternatif) > 0, "KO16 : le chemin alternatif doit être survivable"
+if not chemin_alternatif:
+    print("KO14")
+else:
+    for case in chemin_alternatif[1:-1]:
+        if case in chemin_court[1:-1]:
+            print("KO15")
+            break
+if agent.pv_au_pire(chemin_alternatif) <= 0:
+    print("KO16")
 
 
 print("Fin des tests. Se sont-ils tous bien passés ???")

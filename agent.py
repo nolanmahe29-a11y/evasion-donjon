@@ -99,16 +99,12 @@ class Agent:
         un monstre enlève ses pertes au pire, une potion rend 15 PV (sans dépasser le maximum).
         Retourne 0 si le guerrier meurt en route."""
         pv = self._heros.get_pv()
-        cases_consommees: set[tuple[int, int]] = set()
         for l, c in chemin:
             case = self._labyrinthe.get_case(l, c)
-            position = (l, c)
-            if position not in cases_consommees and case in BESTIAIRE:
+            if case in BESTIAIRE:
                 pv -= self.pertes_au_pire(case)
-                cases_consommees.add(position)
-            elif position not in cases_consommees and case == POTION:
+            elif case == POTION:
                 pv = min(pv + 15, self._heros.get_pv_max())
-                cases_consommees.add(position)
             if pv <= 0:
                 return 0
         return pv
