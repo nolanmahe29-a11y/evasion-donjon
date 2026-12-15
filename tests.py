@@ -23,42 +23,42 @@ if conan.attaquer() != 6:
 print("avec Merlin")
 merlin = Magicien("Merlin", 30, 12)
 if merlin.attaquer() != 12:
-    print("KO1")
+    print("KO5")
 if merlin.attaquer() != 12:
-    print("KO2")
+    print("KO6")
 if merlin.attaquer() != 2:
-    print("KO3")
+    print("KO7")
 merlin.boire_potion()
 if merlin.get_mana() != 12:
-    print("KO4")
+    print("KO8")
 
 # À COMPLÉTER : des tests pour Archer, Monstre, Labyrinthe...
 print("avec Isidor")
 isidor = Archer("Isidor", 35, 1.0, 10)
 if isidor.attaquer() != 10:
-    print("KO Archer attaque")
+    print("K09")
 if isidor.get_fleches() != 9:
-    print("KO Archer flèches")
+    print("KO10")
 isidor.subir_degats(100)
 if isidor.get_pv() != 0:
-    print("KO Archer PV")
+    print("KO11")
 
 print("avec Godfrey")
 godfrey = Monstre("Godfrey", 45,2,8)
 degats_godfrey = godfrey.attaquer()
 if degats_godfrey < 2 or degats_godfrey > 8:
-    print("KO Monstre")
+    print("KO12")
 
 
 labyrinthe = Labyrinthe("niveaux/niveau1.txt")
 if labyrinthe.get_depart() != (1, 1):
-    print("KO Labyrinthe départ")
+    print("KO13")
 if labyrinthe.get_case(1, 1) != VIDE:
-    print("KO Labyrinthe départ vide")
+    print("KO14")
 if labyrinthe.get_case(1, 2) != MUR:
-    print("KO Labyrinthe mur")
+    print("KO15")
 if labyrinthe.voisins(labyrinthe.get_depart()) != [(2, 1)]:
-    print("KO Labyrinthe voisins")
+    print("KO16")
 labyrinthe.decrire(labyrinthe.get_depart())  # doit afficher uniquement « sud »
 print ("Avec le labyrinthe tout marche bien")
 
@@ -67,23 +67,23 @@ print ("Avec le labyrinthe tout marche bien")
 print("Jalon 2")
 agent = Agent(Guerrier("Agent", 40, 6), Labyrinthe("niveaux/niveau2.txt"))
 if agent.pertes_au_pire("D") != 35:
-    print("KO11")
+    print("KO17")
 sortie = agent.chercher_sortie(agent.construire_arbre())
 if sortie is None or sortie.profondeur() != 20:
-    print("KO12")
+    print("KO18")
 if len(agent.plus_court_chemin()) - 1 != 20:
-    print("KO13")
+    print("KO19")
 chemin_court = agent.plus_court_chemin()
 chemin_alternatif = agent.plus_court_chemin(chemin_court[1:-1])
 if not chemin_alternatif:
-    print("KO14")
+    print("KO20")
 else:
     for case in chemin_alternatif[1:-1]:
         if case in chemin_court[1:-1]:
-            print("KO15")
+            print("KO21")
             break
 if agent.pv_au_pire(chemin_alternatif) <= 0:
-    print("KO16")
+    print("KO22")
 
 
 print("Fin des tests. Se sont-ils tous bien passés ???")
