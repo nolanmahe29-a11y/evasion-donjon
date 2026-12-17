@@ -32,7 +32,7 @@ merlin.boire_potion()
 if merlin.get_mana() != 12:
     print("KO8")
 
-# À COMPLÉTER : des tests pour Archer, Monstre, Labyrinthe...
+
 print("avec Isidor")
 isidor = Archer("Isidor", 35, 1.0, 10)
 if isidor.attaquer() != 10:
@@ -63,7 +63,7 @@ labyrinthe.decrire(labyrinthe.get_depart())  # doit afficher uniquement « sud �
 print ("Avec le labyrinthe tout marche bien")
 
 
-# Jalon 2 : enlever les # devant les lignes suivantes
+
 print("Jalon 2")
 agent = Agent(Guerrier("Agent", 40, 6), Labyrinthe("niveaux/niveau2.txt"))
 if agent.pertes_au_pire("D") != 35:
