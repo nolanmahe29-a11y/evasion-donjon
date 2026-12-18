@@ -45,8 +45,8 @@ J'ai compris que j'avais pas bien fait l'étape sur le interpréteur mais j'ai m
 ## Entrée 2 - 2026-12-07 - Codé sans IA : ...
 
 - **Ce que j'ai codé moi-même** :
-Archer,Guerrier,magicien,monstre,test,noeud et un peu jeu et labyrinthe
-- **Difficulté rencontrée et comment je l'ai résolue** : On a eu qu'un seul probleme sur colorama sinon tout c'est bien dérouler
+Archer,Guerrier,magicien,monstre,test,noeud,main et un peu jeu et labyrinthe
+- **Difficulté rencontrée et comment je l'ai résolue** : Les probleme qu'on a eu on les a demandé a l'ia il sont donc détailler dans les entrée 
 
 ---
 
