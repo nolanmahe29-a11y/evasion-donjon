@@ -1,6 +1,7 @@
 # Journal d'utilisation de l'IA (prompt log) - L'Évasion du Donjon
 
 Binôme : Nolan Mahe(A) - Aloïs Oreac (B)
+Répartition du code 50/50
 
 Outil(s) d'IA utilisé(s) : Copilot
 
