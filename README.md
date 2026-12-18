@@ -1,6 +1,7 @@
 # L'Évasion du Donjon
 
 Projet de Aloïs Oréac (A) et Nolan Mahé (B) - TD13-16 Structures de données & Algorithmique, EIGSI
+Répartition du code 50/50
 
 ## Le jeu
 
